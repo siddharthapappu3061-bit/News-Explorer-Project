@@ -367,11 +367,11 @@ const getTimestamp = dateAndTime => {
     return new Date(year, month - 1, day, hours, minutes, seconds);
 };
 
-newsData.sort((a, b) => getTimestamp(a.dateAndTime) - getTimestamp(b.dateAndTime));
+newsData.sort((a, b) => getTimestamp(b.dateAndTime) - getTimestamp(a.dateAndTime));
 
 const displayNews = newsData => {
     newsArea.innerHTML = "";
-    newsData.forEach(news => {
+    newsData.slice(0,7).forEach(news => {
         const newsCard = document.createElement("div");
         newsCard.classList.add("news-card");
 
@@ -401,35 +401,50 @@ const addOrRemoveCategories = cat => {
         selectedCategory.push(cat);
     }
     if(selectedCategory.length===0){
+        allNews.classList.add("button-clicked");
         displayNews(newsData);
     }
     else{
-        displayNews(newsData.filter(news => selectedCategory.includes(news.category)))
+        allNews.classList.remove("button-clicked");
+        displayNews(newsData.filter(news => selectedCategory.includes(news.category)));
     }
 }
 
+allNews.classList.add("button-clicked");
+
 allNews.addEventListener("click", () => {
     selectedCategory = [];
+
+    businessNews.classList.remove("button-clicked");
+    politicsNews.classList.remove("button-clicked");
+    sportsNews.classList.remove("button-clicked");
+    entertainmentNews.classList.remove("button-clicked");
+    allNews.classList.add("button-clicked");
+
     displayNews(newsData);
 });
 
 businessNews.addEventListener("click", () => {
+    businessNews.classList.toggle("button-clicked");
     addOrRemoveCategories("business")
 });
 
 sportsNews.addEventListener("click", () => {
+    sportsNews.classList.toggle("button-clicked");
     addOrRemoveCategories("sport")
 });
 
 politicsNews.addEventListener("click", () => {
+    politicsNews.classList.toggle("button-clicked");
     addOrRemoveCategories("politics")
 });
 
 entertainmentNews.addEventListener("click", () => {
+    entertainmentNews.classList.toggle("button-clicked");
     addOrRemoveCategories("entertainment")
 });
 
-displayNews(newsData.slice(0,7));
+displayNews(newsData);
 
 showMore.addEventListener("click", () => {
     if(selectedCategory.length === 0){
