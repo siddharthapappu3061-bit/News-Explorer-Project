@@ -1,0 +1,59 @@
+body {
+    margin: 30px 150px;
+    text-align: center;
+}
+.search-box {
+    width: 900px;
+    height: 30px;
+}
+
+#search-emoji {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+}
+
+.select-news {
+    text-align: center;
+}
+
+.select-news button {
+    width: 100px;
+    height: 30px;
+}
+
+.news-area {
+    text-align: center;
+    border: 50px 100px;
+}
+
+.show-more {
+    width: 100px;
+    height: 30px;
+    color: white;
+    background-color: black;
+    text-align: center;
+    cursor: pointer;
+}
+
+.show-more:hover {
+    background-color: darkslategray;
+}
+
+.news-card {
+    background-color: lightgray;
+    padding: 15px;
+    border-width: 5px;
+    border-radius: 1%;
+}
+
+.news-area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 30px;
+}
+
+.news-area > :first-child {
+    grid-column: 1 / -1;
+}
