@@ -20,6 +20,8 @@ body {
 .select-news button {
     width: 100px;
     height: 30px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .news-area {
@@ -56,4 +58,9 @@ body {
 
 .news-area > :first-child {
     grid-column: 1 / -1;
+}
+
+.button-clicked {
+    background-color: black;
+    color: white;
 }
