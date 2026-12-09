@@ -358,7 +358,8 @@ const politicsNews = document.querySelector(".politics-news");
 const sportsNews = document.querySelector(".sports-news");
 const entertainmentNews = document.querySelector(".entertainment-news");
 const showMore = document.querySelector(".show-more");
-const searchBox = document.querySelector(".search-box")
+const searchBox = document.querySelector(".search-box");
+let visibleArticles = 7;
 
 const getTimestamp = dateAndTime => {
     const [date, time] = dateAndTime.split(", ");
@@ -371,7 +372,7 @@ newsData.sort((a, b) => getTimestamp(b.dateAndTime) - getTimestamp(a.dateAndTime
 
 const displayNews = newsData => {
     newsArea.innerHTML = "";
-    newsData.slice(0,7).forEach(news => {
+    newsData.slice(0,visibleArticles).forEach(news => {
         const newsCard = document.createElement("div");
         newsCard.classList.add("news-card");
 
@@ -394,6 +395,7 @@ const displayNews = newsData => {
 
 let selectedCategory = [];
 const addOrRemoveCategories = cat => {
+    visibleArticles = 7;
     if(selectedCategory.includes(cat)){
         selectedCategory = selectedCategory.filter(category => category !== cat);
     }
@@ -413,6 +415,7 @@ const addOrRemoveCategories = cat => {
 allNews.classList.add("button-clicked");
 
 allNews.addEventListener("click", () => {
+    visibleArticles = 7;
     selectedCategory = [];
 
     businessNews.classList.remove("button-clicked");
@@ -425,21 +428,25 @@ allNews.addEventListener("click", () => {
 });
 
 businessNews.addEventListener("click", () => {
+    visibleArticles = 7;
     businessNews.classList.toggle("button-clicked");
     addOrRemoveCategories("business")
 });
 
 sportsNews.addEventListener("click", () => {
+    visibleArticles = 7;
     sportsNews.classList.toggle("button-clicked");
     addOrRemoveCategories("sport")
 });
 
 politicsNews.addEventListener("click", () => {
+    visibleArticles = 7;
     politicsNews.classList.toggle("button-clicked");
     addOrRemoveCategories("politics")
 });
 
 entertainmentNews.addEventListener("click", () => {
+    visibleArticles = 7;
     entertainmentNews.classList.toggle("button-clicked");
     addOrRemoveCategories("entertainment")
 });
@@ -447,8 +454,12 @@ entertainmentNews.addEventListener("click", () => {
 displayNews(newsData);
 
 showMore.addEventListener("click", () => {
+    visibleArticles += 7;
     if(selectedCategory.length === 0){
         displayNews(newsData);
+    }
+    else{
+        displayNews(newsData.filter(news =>selectedCategory.includes(news.category)));
     }
 })
 
